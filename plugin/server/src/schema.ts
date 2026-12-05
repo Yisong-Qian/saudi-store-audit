@@ -1,0 +1,60 @@
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const settings = sqliteTable("settings", {
+  id: integer("id").primaryKey(),
+  cronId: text("cron_id").notNull().default("daily-saudi-store-audit"),
+  patrolTime: text("patrol_time").notNull().default("07:30"),
+  enabled: integer("enabled").notNull().default(1),
+  timezone: text("timezone").notNull().default("Asia/Shanghai"),
+  sheetUrl: text("sheet_url").notNull().default("https://docs.google.com/spreadsheets/d/YOUR_SPREADSHEET_ID/edit"),
+  applyStatus: text("apply_status", { enum: ["idle", "pending", "applied", "failed"] }).notNull().default("idle"),
+  applyMessage: text("apply_message").notNull().default(""),
+  pendingTime: text("pending_time"),
+  pendingEnabled: integer("pending_enabled"),
+  nextRunAt: text("next_run_at"),
+  lastRunAt: text("last_run_at"),
+  lastStatus: text("last_status"),
+  lastSyncedAt: integer("last_synced_at", { mode: "timestamp_ms" }),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+export const runs = sqliteTable("runs", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  runKey: text("run_key").notNull().unique(),
+  runDate: text("run_date").notNull(),
+  status: text("status", { enum: ["succeeded", "failed", "running"] }).notNull().default("succeeded"),
+  triggerType: text("trigger_type").notNull().default("scheduled"),
+  startedAt: text("started_at"),
+  finishedAt: text("finished_at"),
+  durationMin: integer("duration_min"),
+  noonRange: text("noon_range").notNull().default(""),
+  amazonRange: text("amazon_range").notNull().default(""),
+  totalProducts: integer("total_products").notNull().default(0),
+  verified: integer("verified").notNull().default(0),
+  noonVerified: integer("noon_verified").notNull().default(0),
+  amazonVerified: integer("amazon_verified").notNull().default(0),
+  failed: integer("failed").notNull().default(0),
+  noLink: integer("no_link").notNull().default(0),
+  eolSkipped: integer("eol_skipped").notNull().default(0),
+  writebackRows: integer("writeback_rows").notNull().default(0),
+  oosCount: integer("oos_count").notNull().default(0),
+  oosDetail: text("oos_detail").notNull().default(""),
+  nonPlatformSellers: text("non_platform_sellers").notNull().default(""),
+  changesSummary: text("changes_summary").notNull().default(""),
+  summaryText: text("summary_text").notNull().default(""),
+  noonMsrp: integer("noon_msrp").notNull().default(0),
+  noonPrice: integer("noon_price").notNull().default(0),
+  noonNote: integer("noon_note").notNull().default(0),
+  amazonMsrp: integer("amazon_msrp").notNull().default(0),
+  amazonOffer: integer("amazon_offer").notNull().default(0),
+  amazonBuybox: integer("amazon_buybox").notNull().default(0),
+  amazonNote: integer("amazon_note").notNull().default(0),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// legacy scaffold table kept in type only, dropped by migration
+export const entries = sqliteTable("entries", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  text: text("text").notNull(),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});

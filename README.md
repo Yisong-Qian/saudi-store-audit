@@ -102,6 +102,10 @@ python3 scripts/skill_manager.py install
 
 GitHub Actions 仅校验技能包，不执行实际巡店，不持有你的 Google 授权，也不代替 Muse / Codex 定时任务。
 
+## 记录插件（可选）
+
+仓库 `plugin/` 里是巡店的记录/控制插件源码：一个 Muse Space，看运行状态与历史、改巡店时间、开关自动巡店、立即巡店一次。先把上面的巡店自动化跑起来（技能 + 表格 + Amazon 登录 + 每日定时任务，任务 id `daily-saudi-store-audit`），再按 [plugin/README.md](plugin/README.md) 把插件构建到你的 Muse 里。插件源码只有占位配置，不含任何真实表格链接或运行记录。
+
 ## 检查与打包
 
 ```bash
@@ -118,6 +122,7 @@ python3 scripts/skill_manager.py package
 
 ```text
 skills/saudi-store-audit/  可独立安装的技能及参考文件
+plugin/                    记录/控制插件源码（Muse Space，见 plugin/README.md）
 scripts/skill_manager.py  校验、安装和打包工具
 tests/                   工具测试及合成验收样例
 docs/                    自动化和行为验收说明

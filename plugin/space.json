@@ -1,0 +1,8 @@
+{
+  "entry": "client/dist/index.html",
+  "managedCronJobs": ["saudi-audit-dashboard-refresh"],
+  "name": "每日沙特电商巡店",
+  "platformVersion": 28,
+  "runtime": "typescript",
+  "slug": "mei-ri-sha-te-dian-shang-xun-dian"
+}
