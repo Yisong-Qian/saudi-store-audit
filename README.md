@@ -59,6 +59,8 @@ python3 scripts/skill_manager.py install
 
 安装本仓库不会转移其他电脑的 Google 授权、浏览器登录或定时任务；这三样都要在自己的 Muse 里各自完成。
 
+不想一步步手动来？把 [一键部署 Prompt](docs/deploy-prompt.md) 整段粘贴进对方的 Muse，它会照着做完上面四步加插件构建，对方只需要填自己的表格链接和巡店时间。
+
 ## 配置自己的表格
 
 最简单的方式是在首次调用时提供已授权的 Google Sheets URL。也可以把已安装技能中的 `references/store-config.example.json` 复制为同目录的 `store-config.local.json`，填写自己的配置：
