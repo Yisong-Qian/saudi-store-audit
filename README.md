@@ -1,8 +1,8 @@
 # 沙特电商巡店 · Saudi Store Audit
 
-一个可安装到 Codex 的 Skill：按 Google Sheets 中的商品链接巡检沙特 Noon 与 Amazon.sa，每天追加带日期的价格列组，记录划线价、当前售价、缺货与实际卖家，保留历史。
+一个可安装到 Muse（或 Codex）的 Skill：按 Google Sheets 中的商品链接巡检沙特 Noon 与 Amazon.sa，每天追加带日期的价格列组，记录划线价、当前售价、缺货与实际卖家，保留历史。
 
-本项目提供巡店 SOP、技能资源、安装/打包工具和离线验收样例。实际巡店由 Codex 使用已连接的 Google Sheets 工具与可交互浏览器执行。
+本项目提供巡店 SOP、技能资源、安装/打包工具和离线验收样例。实际巡店由 Muse（或 Codex）使用已连接的 Google Sheets 工具与可交互浏览器执行。
 
 ## 主要规则
 
@@ -48,6 +48,17 @@ python3 scripts/skill_manager.py install
 
 安装器只复制公开技能资源，不复制本地配置、报告、截图或凭据。已安装技能未出现在列表时，重启 Codex 后再检查。
 
+## 部署到你的 Muse
+
+在别人的 Muse 上也能跑这套巡店自动化，需要四步：
+
+1. **安装技能**：按上面「安装」把技能装进 Muse（默认 `~/.agents/skills/saudi-store-audit`）。巡店的全部规则都在技能里——默认档取价、价格变动标红、字体颜色、终检时把全部产品页面重开一遍核实等，不需要另外复制规则。
+2. **准备自己的表格并连接 Google Sheets**：一张 Google Sheet，含 Noon、Amazon 两个页签，产品链接放好（Noon 的 LINK 列、Amazon 的 Note 列放商品超链接）。在 Muse 里连接 Google Sheets 并授权；把技能里的 `references/store-config.example.json` 复制为同目录的 `store-config.local.json`，填自己的表格链接。真实链接只存在本地配置，不进仓库、不随安装包分发。
+3. **登录自己的 Amazon 账号**：在 Muse 的云端浏览器里登录自己的 Amazon.sa 账号（验证码发到手机，登录一次后会话保持），并把配送地设为 Riyadh, Saudi Arabia。巡店取登录后页面默认选中的购买方式的价格；登录过期时巡店会停下 Amazon 部分并报告，等重新登录后再补跑，不会改取匿名浏览器的默认档——匿名默认档与登录后看到的不一致。配送地也会变，巡店每次先确认配送地是 Riyadh，不是就先改回再核查。Noon 不需要登录。
+4. **建每日定时任务**：让 Muse 每天固定时间调用这个技能巡店，例如「每天北京时间 07:30（Asia/Shanghai）用 saudi-store-audit 技能巡检我已配置的 Noon 与 Amazon 工作表并更新原表，配送地 Riyadh，汇报变动与异常」。时间、时区、是否周末运行按自己需要写清。详细示例见 [每日自动化](docs/automation.md)。
+
+安装本仓库不会转移其他电脑的 Google 授权、浏览器登录或定时任务；这三样都要在自己的 Muse 里各自完成。
+
 ## 配置自己的表格
 
 最简单的方式是在首次调用时提供已授权的 Google Sheets URL。也可以把已安装技能中的 `references/store-config.example.json` 复制为同目录的 `store-config.local.json`，填写自己的配置：
@@ -85,11 +96,11 @@ python3 scripts/skill_manager.py install
 
 ## 每日自动执行
 
-向 Codex 明确要求设置或更新巡店任务，例如“每周一至周五北京时间 10:00（沙特 05:00）使用这个 Skill 巡检我的已配置表格”。示例周末不运行、不补抓；星期、时刻和时区可按需要配置。
+向 Muse（或 Codex）明确要求设置或更新巡店任务，例如“每天北京时间 07:30（沙特 02:30）使用这个 Skill 巡检我的已配置表格，周末也运行”。星期、时刻和时区可按需要配置；漏跑只记录实际运行日期，不补造历史价。
 
-调度由 Codex 应用管理，配置文件里的建议时刻不会自动启用任务。涉及本机技能和浏览器时，需要电脑与应用保持运行，并保持相关连接可用。详细设置和可复制提示见 [每日自动化](docs/automation.md)。
+调度由 Muse（或 Codex）应用管理，配置文件里的建议时刻不会自动启用任务。涉及本机技能和浏览器时，需要电脑与应用保持运行，并保持 Google Sheets 连接与 Amazon 登录可用。详细设置和可复制提示见 [每日自动化](docs/automation.md)。
 
-GitHub Actions 仅校验技能包，不执行实际巡店，不持有你的 Google 授权，也不代替 Codex 定时任务。
+GitHub Actions 仅校验技能包，不执行实际巡店，不持有你的 Google 授权，也不代替 Muse / Codex 定时任务。
 
 ## 检查与打包
 
